@@ -1,0 +1,66 @@
+question,role,expected_intent
+How do I apply for admission?,new,admission
+What score do I need to join?,new,admission
+Which documents should I submit?,new,documents
+Do I need birth certificate papers?,new,documents
+How much are the tuition fees?,new,tuition
+Is there a scholarship?,new,tuition
+What majors can I study?,new,majors
+Which faculties and departments do you have?,new,majors
+Is there an english placement test?,new,placement
+How is my english level assessed?,new,placement
+Is there a dorm on campus?,new,housing
+Which bus route goes to the university?,new,housing
+When does the fall semester start?,new,calendar
+What is the spring deadline?,new,calendar
+Can I transfer from another university?,new,transfer
+Will my credit transfer?,new,transfer
+How do I register my courses?,current,registration
+Who is my advisor for registration?,current,registration
+Can I drop a course?,current,add_drop
+I want to swap a course,current,add_drop
+How do I withdraw from a course?,current,withdraw
+Can I cancel my course?,current,withdraw
+What is the prerequisite for this course?,current,prereq
+When is the midterm exam?,current,exams
+Where is the final exam timetable?,current,exams
+How do I appeal my grade?,current,appeal
+I want a grade recheck,current,appeal
+What is my gpa?,current,gpa
+Am I on academic probation?,current,gpa
+What is the minimum attendance?,current,attendance
+I was sick and absent,current,attendance
+When is the summer internship?,current,internship
+I lost my id card,current,lost_id
+How do I get a replacement card?,current,lost_id
+What is the wifi password?,current,facilities
+When does the library open?,current,facilities
+How do I get my clearance form?,graduate,clearance
+When will I get my graduation certificate?,graduate,grad_cert
+How long does the degree certificate take?,graduate,grad_cert
+I need an official transcript,graduate,transcript
+Can I get a sealed record of my grades?,graduate,transcript
+Is there a discount for a masters degree?,graduate,postgrad
+Can I apply for a phd?,graduate,postgrad
+Can someone review my cv?,graduate,career
+When is the job fair?,graduate,career
+Hello there,all,greeting
+Good morning,all,greeting
+Thanks a lot,all,thanks
+I appreciate it,all,thanks
+Goodbye,all,goodbye
+What topics can you help with?,all,help
+Where is the student affairs office?,all,office
+How can I contact you?,all,office
+How do I switch my role?,all,switch_role
+How do I regstration my courses?,current,registration
+What are the tution fees?,new,tuition
+When is the midterm examm?,current,exams
+I need my transcrpt,graduate,transcript
+Can I get a scholarshp?,new,tuition
+Where is the libary?,current,facilities
+Where will I sleep during the term?,new,housing
+Can I see my marks from last semester?,current,appeal
+How much money does a year cost?,new,tuition
+Is it possible to leave a class halfway through the term?,current,withdraw
+I misplaced my student badge,current,lost_id
