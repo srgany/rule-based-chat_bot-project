@@ -14,10 +14,15 @@ A simple rule-based chatbot in Python that answers common university questions f
 
 You only need Python. There is nothing to install.
 
-| Task | Command |
-|---|---|
-| Start the chatbot | `python chatbot.py` |
-| Run the tests | `python -m unittest test_chatbot.py` |
+```bash
+python chatbot.py
+```
+
+To run the tests:
+
+```bash
+python -m unittest test_chatbot.py
+```
 
 ## How to Use
 
@@ -36,13 +41,11 @@ You only need Python. There is nothing to install.
 
 ## How It Works
 
-| Step | What happens |
-|---|---|
-| Read | The bot looks for keywords in your message |
-| Match | It picks the topic with the most matching keywords |
-| Role bonus | Topics for your own status get extra points |
-| Spelling | It can handle small spelling mistakes |
-| No match | It suggests topics you can ask about |
+- The bot looks for keywords in your message
+- It picks the topic with the most matching keywords
+- Topics for your own status get extra points
+- It can handle small spelling mistakes
+- If it finds no match, it suggests topics you can ask about
 
 ## Topics
 
