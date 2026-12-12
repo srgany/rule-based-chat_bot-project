@@ -4,23 +4,20 @@ A simple rule-based chatbot in Python that answers common university questions f
 
 ## Files
 
-- `intents_data.py`: the 30 questions and answers the bot knows
-- `chatbot.py`: the chatbot
-- `test_chatbot.py`: the tests
+| File | What it does |
+|---|---|
+| `intents_data.py` | The 30 questions and answers the bot knows |
+| `chatbot.py` | The chatbot |
+| `test_chatbot.py` | The tests |
 
 ## How to Run
 
 You only need Python. There is nothing to install.
 
-```bash
-python chatbot.py
-```
-
-To run the tests:
-
-```bash
-python -m unittest test_chatbot.py
-```
+| Task | Command |
+|---|---|
+| Start the chatbot | `python chatbot.py` |
+| Run the tests | `python -m unittest test_chatbot.py` |
 
 ## How to Use
 
@@ -28,24 +25,30 @@ python -m unittest test_chatbot.py
 - Type your question, for example: `how do I register courses?`
 - The bot replies with an answer and a confidence score
 
-Commands:
+## Commands
 
-- `history`: show your recent questions
-- `role new`, `role current` or `role graduate`: change your status
-- `eval`: test the bot's accuracy
-- `exit`: close the chat
+| Command | What it does |
+|---|---|
+| `history` | Shows your recent questions |
+| `role new` / `role current` / `role graduate` | Changes your status |
+| `eval` | Tests the bot's accuracy |
+| `exit` | Closes the chat |
 
 ## How It Works
 
-- The bot looks for keywords in your message
-- It picks the topic with the most matching keywords
-- Topics for your own status get extra points
-- It can handle small spelling mistakes
-- If it finds no match, it suggests topics you can ask about
+| Step | What happens |
+|---|---|
+| Read | The bot looks for keywords in your message |
+| Match | It picks the topic with the most matching keywords |
+| Role bonus | Topics for your own status get extra points |
+| Spelling | It can handle small spelling mistakes |
+| No match | It suggests topics you can ask about |
 
 ## Topics
 
-- **New students:** admission, documents, fees, majors, housing, start dates, transfer
-- **Current students:** registration, add/drop, exams, GPA, attendance, internship, lost ID
-- **Graduates:** clearance, certificate, transcript, postgraduate study, careers
-- **General:** greetings, help, office location
+| Status | Topics |
+|---|---|
+| New students | Admission, documents, fees, majors, housing, start dates, transfer |
+| Current students | Registration, add/drop, exams, GPA, attendance, internship, lost ID |
+| Graduates | Clearance, certificate, transcript, postgraduate study, careers |
+| General | Greetings, help, office location |
