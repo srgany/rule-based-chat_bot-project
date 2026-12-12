@@ -1,29 +1,51 @@
-# FUE University Help Desk Chatbot
+# University Chatbot
 
-A rule-based Python chatbot built to handle student inquiries for *New, **Current, and **Graduate* students using keyword matching, fuzzy spelling tolerance, and role-based scoring.
+A simple rule-based chatbot in Python that answers common university questions for new students, current students and graduates.
 
----
+## Files
 
-## Key Capabilities
-* *30 Structured Intents:* Covers admissions, registration, exams, GPA, graduation, and general campus inquiries across 4 categories (new, current, graduate, all).
-* *Role-Based Context & Scoring:* Boosts responses matching the user's active role (+0.5 score bonus) and flags cross-role questions with [For <role> students].
-* *Spelling Tolerance & Confidence Score:* Uses difflib.SequenceMatcher (>= 0.8) to tolerate typos and displays a calculated confidence percentage for every answer.
-* *Smart Tie-Breaking:* Resolves equal scores by prioritizing the intent whose keyword appears earliest in the user's sentence (-first_pos).
-* *Rolling Conversation Memory:* Stores the last 5 interactions, accessible anytime via the history command.
-* *Built-in Accuracy Evaluation:* Includes an interactive eval command and 10 automated unittest cases.
+- `intents_data.py`: the 30 questions and answers the bot knows
+- `chatbot.py`: the chatbot
+- `test_chatbot.py`: the tests
 
----
+## How to Run
 
-## Repository Structure
-* *intents_data.py* — The knowledge base containing 30 intents and the fallback response.
-* *chatbot.py* — The UniversityChatbot class, interactive CLI interface, and accuracy evaluation report.
-* *test_chatbot.py* — Automated unit test suite validating intents, roles, memory limits, spelling tolerance, and error handling.
+You only need Python. There is nothing to install.
 
----
-
-## Quick Start
-
-*1. Clone the repository*
 ```bash
-git clone [https://github.com/amrkaram00/Rule-based-chatbot.git](https://github.com/amrkaram00/Rule-based-chatbot.git)
-cd Rule-based-chatbot
+python chatbot.py
+```
+
+To run the tests:
+
+```bash
+python -m unittest test_chatbot.py
+```
+
+## How to Use
+
+- Choose your status: New, Current or Graduate
+- Type your question, for example: `how do I register courses?`
+- The bot replies with an answer and a confidence score
+
+Commands:
+
+- `history`: show your recent questions
+- `role new`, `role current` or `role graduate`: change your status
+- `eval`: test the bot's accuracy
+- `exit`: close the chat
+
+## How It Works
+
+- The bot looks for keywords in your message
+- It picks the topic with the most matching keywords
+- Topics for your own status get extra points
+- It can handle small spelling mistakes
+- If it finds no match, it suggests topics you can ask about
+
+## Topics
+
+- **New students:** admission, documents, fees, majors, housing, start dates, transfer
+- **Current students:** registration, add/drop, exams, GPA, attendance, internship, lost ID
+- **Graduates:** clearance, certificate, transcript, postgraduate study, careers
+- **General:** greetings, help, office location
