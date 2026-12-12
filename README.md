@@ -1,87 +1,151 @@
-Rule-Based University Chatbot
+# Rule-Based University Chatbot
 
-A simple rule-based chatbot that answers common questions from students and visitors about the university: admissions, courses, fees, timetables, campus facilities and contact details.
+A rule-based help desk chatbot for FUE University, written in Python. It answers common questions from new students, current students and graduates using keyword matching, with role-aware scoring, spelling tolerance and short-term conversation memory. It uses no machine learning and no external libraries.
 
-The bot matches user messages against predefined patterns and keywords, then replies with a prepared answer. It does not use machine learning, so its behaviour is predictable and easy to edit.
+## Features
 
-Features
-Answers frequently asked questions about the university
-Keyword and pattern matching to detect the user's intent
-Greeting, farewell and fallback replies
-Rules and responses stored separately from the code, so they are easy to update
-Command-line interface for quick testing
-Easy to extend with new topics
-Project Structure
-university-chatbot/
-├── chatbot.py          # Main program and chat loop
-├── rules.py            # Pattern matching and intent detection
-├── responses.json      # Intents, keywords and replies
-├── requirements.txt    # Python dependencies
-└── README.md           # Project documentation
-Requirements
-Python 3.8 or newer
-pip
-Installation
+- **30 intents** grouped by user role: new students, current students, graduates and general
+- **Role-aware scoring:** answers that match the user's selected role get a bonus, and answers meant for another role are labelled, for example `[For graduate students]`
+- **Spelling tolerance:** fuzzy matching with `difflib` accepts small typos such as "regstration"
+- **Confidence score:** every reply shows how strongly the message matched the chosen intent
+- **Conversation memory:** keeps the last few turns, which you can view with the `history` command
+- **Role switching** in the middle of a conversation
+- **Input validation:** handles empty input, number-only input and invalid roles
+- **Accuracy report:** the built-in `eval` command runs sample queries and reports accuracy
+- **Unit tests** covering intents, roles, memory, fallback and error handling
 
-Clone the repository:
+## Project Structure
 
-bash
-git clone https://github.com/your-username/university-chatbot.git
-cd university-chatbot
+```
+├── intents_data.py    # The 30 intents (role, keywords, response) and the fallback message
+├── chatbot.py         # UniversityChatbot class, accuracy evaluation and the command-line interface
+└── test_chatbot.py    # Unit tests (unittest)
+```
 
-Install the dependencies:
+## Requirements
 
-bash
-pip install -r requirements.txt
-Usage
+- Python 3.8 or newer
+- Standard library only (`string`, `difflib`, `unittest`), so nothing needs to be installed
 
-Run the chatbot:
+## How to Run
 
-bash
+Start the chatbot:
+
+```bash
 python chatbot.py
+```
 
-Example conversation:
+Run the tests:
 
-Bot: Hello! I'm the University Assistant. How can I help you?
-You: What are the admission requirements?
-Bot: Applicants need a high school certificate and must submit the online application form before the deadline.
-You: bye
-Bot: Goodbye! Good luck with your studies.
-How It Works
-The user's message is converted to lowercase and cleaned of punctuation
-The bot compares the message with the keywords and patterns of each intent
-The intent with the best match is selected
-The bot returns one of the replies linked to that intent
-If nothing matches, the bot gives a fallback reply and suggests topics it can help with
-Adding New Rules
+```bash
+python -m unittest test_chatbot.py
+```
 
-Open responses.json and add a new intent:
+In Google Colab or Jupyter, run the notebook cells in order. The `%%writefile` cells create the three `.py` files, then run:
 
-json
-{
-  "intent": "library",
-  "keywords": ["library", "books", "borrow", "study room"],
-  "responses": [
-    "The library is open from 8 AM to 8 PM, Sunday to Thursday.",
-    "You can borrow books using your student ID at the library desk."
-  ]
-}
+```python
+!python -m unittest test_chatbot.py
+!python chatbot.py
+```
 
-Restart the chatbot and the new topic is ready to use.
+## Usage
 
-Limitations
-Understands only the questions covered by its rules
-Cannot handle spelling mistakes or very different wording well
-Does not remember earlier messages in the conversation
-Future Improvements
-Add a web interface
-Support Arabic and English
-Add spelling correction and synonym matching
-Connect to a database for live data such as timetables and results
-Contributing
+When the program starts, choose your status:
 
-Contributions are welcome. Fork the repository, create a new branch, make your changes and open a pull request.
+```
+Welcome to the FUE University!
+Select status [1] New [2] Current [3] Graduate:
+```
 
-License
+Then ask questions in plain English. Example session:
 
-This project is licensed under the MIT License.
+```
+You: what documents do I need to submit?
+Bot: Submit high school certificate, birth certificate, ID copy, and 6 photos. (Confidence: ...)
+
+You: course regstration
+Bot: Register via Student Portal after advisor approval (12-18 credit hours). (Confidence: ...)
+
+You: official transcript
+Bot: [For graduate students] Official sealed transcripts are issued by the Registrar in 3 working days. (Confidence: ...)
+```
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `history` | Shows the most recent questions and the intent each one matched |
+| `role new` / `role current` / `role graduate` | Changes your status |
+| `eval` | Runs the accuracy report |
+| `exit`, `quit`, `bye`, `goodbye` | Ends the chat |
+
+## Supported Topics
+
+| Role | Intents |
+|---|---|
+| New students | admission, documents, tuition, majors, placement, housing, calendar, transfer |
+| Current students | registration, add_drop, withdraw, prereq, exams, appeal, gpa, attendance, internship, lost_id, facilities |
+| Graduates | clearance, grad_cert, transcript, postgrad, career |
+| General | greeting, goodbye, thanks, help, office, switch_role |
+
+## How It Works
+
+- **Validation:** empty input and input made only of digits are rejected with a helpful message
+- **Commands:** `history` and `role ...` are handled before any matching takes place
+- **Cleaning:** the message is lowercased, punctuation is removed, and the text is split into words
+- **Matching:** each word is compared with every intent's keywords
+  - An exact match scores 1.0
+  - A fuzzy match (similarity of 0.8 or more, for words of at least 4 letters) scores 0.8
+- **Scoring:** an intent's score is the sum of its word matches, plus 0.5 if the intent belongs to the user's role
+- **Tie-breaking:** if two intents have the same score, the one whose keyword appears earlier in the message wins
+- **Confidence:** matched words divided by total words, shown as a percentage
+- **Reply:** the bot returns the intent's response, labels it if it belongs to another role, and saves the turn to memory
+- **Fallback:** if nothing matches, the bot suggests topics it can help with
+
+## Adding a New Intent
+
+Add an entry to the `INTENTS` dictionary in `intents_data.py`:
+
+```python
+"library": {
+    "role": "current",
+    "keywords": ["library", "books", "borrow"],
+    "response": "The library is open 8 AM - 6 PM. Borrow books with your student ID."
+},
+```
+
+The `role` must be one of `new`, `current`, `graduate` or `all`.
+
+## Testing
+
+`test_chatbot.py` contains 10 unit tests, covering:
+
+- The number of intents (at least 30)
+- Correct answers for new students, current students and graduates
+- Labels on answers meant for another role
+- The fallback reply for unrelated questions
+- Spelling tolerance
+- Empty input handling
+- The memory limit
+- Rejection of invalid roles, plus a minimum accuracy of 80% in the accuracy report
+
+Current result:
+
+```
+Accuracy Report: 10/10 (100.0%)
+Ran 10 tests ... OK
+```
+
+## Limitations
+
+- Understands only the keywords defined in `intents_data.py`
+- Has no understanding of grammar or context beyond single keywords
+- Memory is only used for the `history` command and does not affect replies
+- Supports English only
+
+## Future Improvements
+
+- Arabic language support
+- A web or GUI interface
+- Synonym lists, or loading intents from a JSON file
+- Using conversation memory to answer follow-up questions
